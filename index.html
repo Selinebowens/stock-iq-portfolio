@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock-IQ | Seline Bowens</title>
+  <meta name="description" content="Stock-IQ is a web-based inventory tracker for small businesses, built with React, Node.js/Express, and MySQL by Seline Bowens.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Stock-IQ</a>
+      <nav aria-label="Main">
+        <a href="index.html" aria-current="page">Project</a>
+        <a href="#screens">Screens</a>
+        <a href="#design">Design</a>
+        <a href="#code">Code</a>
+        <a href="#testing">Testing</a>
+        <a href="user-guide.html">User Guide</a>
+        <a href="admin-guide.html">Admin Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Stock-IQ</h1>
+          <p class="lede">A web app that shows a small business what is on the shelf and what to reorder, before it runs out.</p>
+          <p class="byline">Senior capstone project by Seline Bowens, BS in Software Development, Grand Canyon University (CST-451 and CST-452, 2026).</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#demo">Watch the demo</a>
+            <a class="btn btn-plain" href="https://github.com/Selinebowens/stock-iq">View the code on GitHub</a>
+          </div>
+        </div>
+
+        <div class="tag" aria-label="Example product tag: USB-C Cable, 3 on hand, reorder at 10, low stock">
+          <div class="sku">SKU-1002</div>
+          <div class="item">USB-C Cable</div>
+          <div class="qty-label">On hand</div>
+          <div class="qty" id="qty">3</div>
+          <div class="reorder">Reorder at <strong>10</strong></div>
+          <div class="stamp" id="stamp">Low stock</div>
+          <p class="caption">When the quantity reaches the reorder threshold, Stock-IQ flags the item on the Alerts page and the Dashboard.</p>
+        </div>
+      </div>
+    </div>
+
+    <section id="overview" class="white">
+      <div class="wrap">
+        <h2>The problem and the solution</h2>
+        <div class="prose">
+          <p>Many small businesses that sell physical goods, like hardware stores, bakeries, and print shops, still track inventory with spreadsheets or by counting shelves. Mistakes are easy, so they run out of popular items without warning or order too much of slow ones.</p>
+          <p>Stock-IQ gives the owner and their staff one place to keep product records, update quantities, and see low-stock items at a glance. Each product has its own reorder threshold, so a box of screws and a bag of flour can run low at different points. The owner (an Admin) controls who has access, and Staff can do the daily work without seeing account settings.</p>
+          <p>I built Stock-IQ alone over two courses: planning and the first working version in CST-451, then three more iterations of features, fixes, and testing in CST-452.</p>
+        </div>
+        <ul class="facts">
+          <li><strong>19 of 19</strong>functional requirements met</li>
+          <li><strong>126</strong>test cases, all passing</li>
+          <li><strong>16</strong>REST API endpoints</li>
+          <li><strong>4</strong>code iterations</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="demo">
+      <div class="wrap">
+        <h2>Demo video</h2>
+        <p class="prose">A walk-through of the finished application: logging in, managing products and suppliers, low-stock alerts, user management, and the code behind the key features.</p>
+        <!-- Replace PASTE-YOUR-VIDEO-LINK-HERE with the Loom or YouTube link of the final screencast -->
+        <a class="video" href="PASTE-YOUR-VIDEO-LINK-HERE">
+          <span class="play" aria-hidden="true"></span>
+          <span><strong>Watch the Stock-IQ demonstration</strong>About 9 minutes, recorded for CST-452 Milestone 6</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="features" class="white">
+      <div class="wrap">
+        <h2>What it does</h2>
+        <div class="two-col roles">
+          <div class="everyone">
+            <h3>Everyone (Admin and Staff)</h3>
+            <ul>
+              <li>Log in securely; the session ends after 2 hours</li>
+              <li>See a Dashboard with total products, total inventory value, and the low-stock count</li>
+              <li>Add and edit products; names are capitalized and SKUs uppercased automatically</li>
+              <li>Update quantities when items are sold or restocked</li>
+              <li>Search by name or SKU and filter by category or supplier</li>
+              <li>See every low-stock item on the Alerts page</li>
+              <li>Add and edit suppliers right inside the product form</li>
+            </ul>
+          </div>
+          <div class="admin">
+            <h3>Admins only</h3>
+            <ul>
+              <li>Delete products, with a confirmation step</li>
+              <li>Delete a supplier that no product uses</li>
+              <li>Create Admin and Staff accounts</li>
+              <li>Edit, deactivate, reactivate, or delete accounts</li>
+              <li>A deactivated user is signed out on their very next click</li>
+              <li>Create the first Admin or recover a forgotten password with a setup tool on the server</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screens">
+      <div class="wrap">
+        <h2>Screens</h2>
+        <div class="shots">
+          <figure class="full">
+            <img src="images/dashboard.jpg" alt="Stock-IQ Dashboard showing 11 products, total inventory value, 4 low-stock items, and a low-stock alert table" loading="lazy">
+            <figcaption>Dashboard: the totals and the low-stock table update from the database every time the page loads.</figcaption>
+          </figure>
+          <figure class="full">
+            <img src="images/products.jpg" alt="Products page with a search box, category and supplier filters, and a table of products with Low Stock tags" loading="lazy">
+            <figcaption>Products: search and filters at the top; items at or below their reorder threshold get an amber Low Stock tag.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/product-form.jpg" alt="Add Product form with the Edit supplier box open and a red Delete supplier link" loading="lazy">
+            <figcaption>Add/Edit Product: suppliers are added, edited, and (for Admins) deleted without leaving the form.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/users.jpg" alt="User Management page with Edit, Deactivate, and Delete buttons for each account" loading="lazy">
+            <figcaption>User Management (Admin only): Deactivate can be undone; Delete is permanent and asks first.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/alerts.jpg" alt="Low-Stock Alerts page listing four products" loading="lazy">
+            <figcaption>Low-Stock Alerts: every item that needs reordering, with its quantity and threshold.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/login.jpg" alt="Stock-IQ login screen" loading="lazy">
+            <figcaption>Login: one general error message, so nobody can tell whether the username or the password was wrong.</figcaption>
+          </figure>
+        </div>
+        <div class="tablet-row">
+          <figure>
+            <img src="images/tablet-products.jpg" alt="Products page on a tablet-sized screen, signed in as Staff, with no Delete buttons" loading="lazy">
+          </figure>
+          <div class="prose">
+            <h3>On a tablet</h3>
+            <p>The layout works at tablet sizes (768 x 1024 and 1024 x 768) so staff can check stock on the sales floor. This screenshot is signed in as Staff, so the Users page and the Delete buttons are not shown.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="design" class="white">
+      <div class="wrap">
+        <h2>How it is built</h2>
+        <div class="prose">
+          <p>Stock-IQ uses a three-tier design. The React app never talks to the database. It calls a REST API, which checks the login token and the user's role, validates the input, and then uses a Data Access Object (DAO) layer for every SQL query. Keeping SQL in one layer made the code easier to test and change.</p>
+        </div>
+        <figure>
+          <div class="diagram"><img src="images/arch.svg" alt="Architecture: React pages and api.js in the browser send JSON with a JWT to Express routes, then middleware, controllers, and the DAO layer, which reads and writes MySQL. The setupAdmin.js tool writes to MySQL directly on the server." loading="lazy"></div>
+          <figcaption>System architecture. The setup tool runs only on the server, so it cannot be used over the internet.</figcaption>
+        </figure>
+
+        <div class="two-col">
+          <figure>
+            <div class="diagram"><img src="images/er.svg" alt="Database: suppliers has many products. Users has id, username, password_hash, role, is_active, created_at." loading="lazy"></div>
+            <figcaption>Database design. One supplier can supply many products. <code>is_active</code> was added in CST-452.</figcaption>
+          </figure>
+          <figure>
+            <div class="diagram"><img src="images/flow.svg" alt="Low-stock logic: when products are read, if quantity is at or below the reorder threshold, the product is flagged as low stock." loading="lazy"></div>
+            <figcaption>Low-stock logic. The flag is calculated every time products are read, so it is never out of date.</figcaption>
+          </figure>
+        </div>
+
+        <figure>
+          <div class="diagram"><img src="images/seq.svg" alt="Sequence: an Admin deactivates a Staff account; the next request from that Staff member is checked against the database and gets a 401, and the app signs them out." loading="lazy"></div>
+          <figcaption>What happens when an Admin deactivates someone who is still logged in.</figcaption>
+        </figure>
+
+        <h3>Technology choices</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Technology</th><th>Used for</th><th>Why I chose it</th></tr></thead>
+            <tbody>
+              <tr><td>React 18, React Router, Vite</td><td>Screens and navigation</td><td>Reusable components; protected routes for logged-in and Admin-only pages</td></tr>
+              <tr><td>Axios</td><td>Calling the API</td><td>One place to attach the token and handle errors for every request</td></tr>
+              <tr><td>Node.js and Express</td><td>REST API</td><td>JavaScript on both sides; simple middleware for login and role checks</td></tr>
+              <tr><td>MySQL 8 with mysql2</td><td>Database</td><td>Inventory data is relational; foreign keys and CHECK constraints protect it</td></tr>
+              <tr><td>JWT and bcrypt</td><td>Login and passwords</td><td>No server sessions to store; passwords are never saved as plain text</td></tr>
+              <tr><td>DAO pattern</td><td>All database access</td><td>No SQL in controllers; every query is parameterized to prevent SQL injection</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="code">
+      <div class="wrap">
+        <h2>Code highlights</h2>
+
+        <div class="snippet">
+          <h3>Checking the account on every request</h3>
+          <p class="prose">This was the hardest problem in the project. A login token stays valid for 2 hours, so at first a deactivated user could keep working until it expired. The fix was to look up the user in the database after the token is checked. Now a deactivation, or a role change, takes effect on the next request.</p>
+<pre><code><span class="k">async function</span> verifyToken(req, res, next) {
+  <span class="k">const</span> token = req.headers[<span class="s">"authorization"</span>]?.split(<span class="s">" "</span>)[1];
+  <span class="k">if</span> (!token) <span class="k">return</span> res.status(401).json({ message: <span class="s">"No token provided."</span> });
+
+  <span class="k">let</span> decoded;
+  <span class="k">try</span> {
+    decoded = jwt.verify(token, process.env.JWT_SECRET);   <span class="c">// bad or expired token</span>
+  } <span class="k">catch</span> {
+    <span class="k">return</span> res.status(401).json({ message: <span class="s">"Invalid or expired token."</span> });
+  }
+
+  <span class="k">const</span> user = <span class="k">await</span> UserDao.findById(decoded.id);       <span class="c">// added in CST-452</span>
+  <span class="k">if</span> (!user) <span class="k">return</span> res.status(401).json({ message: <span class="s">"This account no longer exists."</span> });
+  <span class="k">if</span> (!user.is_active) {
+    <span class="k">return</span> res.status(401).json({ message: <span class="s">"This account has been deactivated. Please contact an Admin."</span> });
+  }
+  req.user = { id: user.id, role: user.role };              <span class="c">// current role, from the database</span>
+  next();
+}</code></pre>
+          <p class="prose">On the frontend, the Axios interceptor catches that 401, clears the saved login, and sends the user to the Login page with the reason.</p>
+        </div>
+
+        <div class="snippet">
+          <h3>One set of validation rules for create and update</h3>
+          <p class="prose">Testing with bad data on purpose showed that 10 kinds of input caused a server error or saved bad data, such as text in the quantity field or a name made of spaces. I wrote small helper functions that both create and update use, so the rules are always the same.</p>
+<pre><code><span class="k">function</span> checkWholeNumber(value, label) {
+  <span class="k">const</span> n = <span class="k">typeof</span> value === <span class="s">"string"</span> &amp;&amp; value.trim() !== <span class="s">""</span> ? Number(value) : value;
+  <span class="k">if</span> (<span class="k">typeof</span> n !== <span class="s">"number"</span> || !Number.isInteger(n)) <span class="k">return</span> { error: <span class="s">`${label} must be a whole number.`</span> };
+  <span class="k">if</span> (n &lt; 0) <span class="k">return</span> { error: <span class="s">`${label} cannot be negative.`</span> };
+  <span class="k">if</span> (n &gt; LIMITS.maxQuantity) <span class="k">return</span> { error: <span class="s">`${label} cannot be more than 1,000,000.`</span> };
+  <span class="k">return</span> { value: n };
+}
+
+<span class="k">function</span> checkRequiredText(value, label, max) {
+  <span class="k">const</span> t = <span class="k">typeof</span> value === <span class="s">"string"</span> ? value.trim() : <span class="s">""</span>;
+  <span class="k">if</span> (!t) <span class="k">return</span> { error: <span class="s">`${label} is required.`</span> };
+  <span class="k">if</span> (t.length &gt; max) <span class="k">return</span> { error: <span class="s">`${label} must be ${max} characters or less.`</span> };
+  <span class="k">return</span> { value: t };
+}</code></pre>
+        </div>
+
+        <div class="snippet">
+          <h3>Deleting a supplier safely</h3>
+          <p class="prose">The database would quietly clear the supplier from every product that used it. Instead, the API refuses with a clear message, so no product loses its supplier by accident.</p>
+<pre><code><span class="k">const</span> productCount = <span class="k">await</span> SupplierDao.countProducts(id);
+<span class="k">if</span> (productCount &gt; 0) {
+  <span class="k">return</span> res.status(409).json({
+    message: <span class="s">`"${supplier.name}" is used by ${productCount} products. Change the supplier on those products first, then try again.`</span>,
+  });
+}
+<span class="k">await</span> SupplierDao.remove(id);
+<span class="k">return</span> res.status(200).json({ success: <span class="k">true</span> });</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" class="white">
+      <div class="wrap">
+        <h2>How the project grew</h2>
+        <ol class="timeline">
+          <li>
+            <h3>Planning and design</h3>
+            <p class="when">CST-451, July to September 2026</p>
+            <p>Project proposal, 15 functional and 8 non-functional user stories, wireframes, an ER diagram, UML diagrams, and the API design.</p>
+          </li>
+          <li>
+            <h3>First working version</h3>
+            <p class="when">CST-451, September 2026</p>
+            <p>Login with roles, product CRUD, low-stock alerts, search, the Dashboard, and user management. 33 tests; one failed (the supplier dropdown).</p>
+          </li>
+          <li>
+            <h3>Suppliers and user status</h3>
+            <p class="when">CST-452 Milestone 4, November 2026</p>
+            <p>Fixed the supplier dropdown, added and edited suppliers, added the supplier filter, and split Deactivate from Delete. 67 tests, all passing.</p>
+          </li>
+          <li>
+            <h3>Safety and validation</h3>
+            <p class="when">CST-452 Milestone 5, November 2026</p>
+            <p>Input validation, deleting suppliers, instant sign-out for deactivated users, and the account setup tool. 115 tests, all passing.</p>
+          </li>
+          <li>
+            <h3>Final release</h3>
+            <p class="when">CST-452 Milestone 6, December 2026</p>
+            <p>Tablet testing, fixes for two display bugs, a full regression, and updated documents. 126 tests, all passing.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="testing">
+      <div class="wrap">
+        <h2>Testing</h2>
+        <div class="prose">
+          <p>Every requirement is traced to the code that implements it and the tests that prove it. I tested the API with Postman, the screens in the browser (including tablet sizes), and the setup tool in the terminal. When a test found a problem, I fixed the cause and ran the test again.</p>
+        </div>
+        <ul class="facts">
+          <li><strong>70</strong>API tests in Postman</li>
+          <li><strong>50</strong>browser tests</li>
+          <li><strong>6</strong>setup tool tests</li>
+          <li><strong>5 to 260 ms</strong>API response times</li>
+        </ul>
+        <h3>Problems testing found, and how I fixed them</h3>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td>Supplier dropdown was empty</td><td>The suppliers table had no rows</td><td>Added screens to add and edit suppliers, and a message when none exist</td></tr>
+              <tr><td>Deactivating a user deleted the account</td><td>Both buttons called the same function</td><td>New <code>is_active</code> column and separate Deactivate and Delete actions</td></tr>
+              <tr><td>A deactivated user kept access for up to 2 hours</td><td>Only the token was checked</td><td>The server checks the account on every request</td></tr>
+              <tr><td>10 bad inputs caused errors or saved bad data</td><td>Missing server-side checks</td><td>Shared validation with clear 400 messages, plus limits in the form</td></tr>
+              <tr><td>The Logout button looked empty</td><td>Dark text on the dark navbar</td><td>Light text and border for buttons on the navbar</td></tr>
+              <tr><td>The Add Product form was cut off on short screens</td><td>The form box had no height limit</td><td>The form now stays inside the window and scrolls</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="learned" class="white">
+      <div class="wrap">
+        <div class="two-col">
+          <div>
+            <h2>What I learned</h2>
+            <p>Small iterations work. Each milestone added a few features, tested them, and fixed what broke, so problems never piled up.</p>
+            <p>Test with bad data on purpose, not just good data. Trying to break my own app showed me exactly which inputs were real problems before I changed any code.</p>
+            <p>Security has to be checked on the server. Hiding a button is not enough; the API itself refuses actions the user is not allowed to take.</p>
+          </div>
+          <div>
+            <h2>Next version</h2>
+            <ul>
+              <li>Deploy online with HTTPS</li>
+              <li>A "Forgot password?" email link with a token that expires</li>
+              <li>Support many businesses on one installation, each seeing only its own data</li>
+              <li>Export reports to CSV or PDF</li>
+              <li>A history of every quantity change</li>
+              <li>Barcode scanning and a phone layout</li>
+              <li>Automated tests that run on every change</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="run">
+      <div class="wrap">
+        <h2>Run it yourself</h2>
+        <div class="prose">
+          <p>Stock-IQ runs locally with Node.js and MySQL. The short version:</p>
+<pre><code>git clone https://github.com/Selinebowens/stock-iq.git
+<span class="c"># 1. In MySQL, run database/schema.sql (and database/seed.sql for sample data)</span>
+cd stock-iq/backend &amp;&amp; npm install
+<span class="c"># 2. Create backend/.env with your database settings and a JWT secret</span>
+node setupAdmin.js        <span class="c"># 3. create your first Admin account</span>
+npm run dev               <span class="c"># API on http://localhost:5000</span>
+cd ../frontend &amp;&amp; npm install &amp;&amp; npm run dev   <span class="c"># app on http://localhost:5173</span></code></pre>
+          <p>The System Admin Guide has every step, the <code>.env</code> settings, and how to fix common problems.</p>
+        </div>
+        <div class="guide-links">
+          <a href="user-guide.html"><strong>User Guide</strong><span>How Admins and Staff use each screen, step by step.</span></a>
+          <a href="admin-guide.html"><strong>System Admin Guide</strong><span>Installing, configuring, running, backing up, and recovering access.</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Built by Seline Bowens as a senior capstone project at Grand Canyon University. Code: <a href="https://github.com/Selinebowens/stock-iq">github.com/Selinebowens/stock-iq</a>. Contact: <a href="mailto:nytokumu@gmail.com">nytokumu@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // One small animation: the tag counts down from 25 to 3, then the Low stock stamp appears.
+    (function () {
+      var qty = document.getElementById("qty");
+      var stamp = document.getElementById("stamp");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var start = 25, end = 3, duration = 1600, t0 = null;
+      qty.textContent = start;
+      stamp.classList.add("hidden");
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var p = Math.min((ts - t0) / duration, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        qty.textContent = Math.round(start - (start - end) * eased);
+        if (p < 1) { requestAnimationFrame(step); }
+        else { stamp.classList.remove("hidden"); stamp.classList.add("show"); }
+      }
+      setTimeout(function () { requestAnimationFrame(step); }, 400);
+    })();
+  </script>
+</body>
+</html>

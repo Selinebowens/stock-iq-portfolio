@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Guide | Stock-IQ</title>
+  <meta name="description" content="How Admin and Staff users work with each screen in Stock-IQ.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Stock-IQ</a>
+      <nav aria-label="Main">
+        <a href="index.html">Project</a>
+        <a href="user-guide.html" aria-current="page">User Guide</a>
+        <a href="admin-guide.html">Admin Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div class="prose">
+          <h1 style="font-size:clamp(2.6rem,6vw,4rem)">User Guide</h1>
+          <p class="lede" style="max-width:40ch">How to use each screen in Stock-IQ, for business owners (Admins) and their employees (Staff).</p>
+          <ul class="toc">
+            <li><a href="#roles">Admin and Staff</a></li>
+            <li><a href="#login">Logging in</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#suppliers">Suppliers</a></li>
+            <li><a href="#alerts">Alerts</a></li>
+            <li><a href="#users">Users</a></li>
+            <li><a href="#messages">Messages</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <section id="roles" class="white">
+      <div class="wrap prose">
+        <h2>Admin and Staff</h2>
+        <p>Every account has one of two roles. <strong>Staff</strong> handle the daily work: adding and editing products, updating quantities, and checking alerts. <strong>Admins</strong> can do everything Staff can, and can also delete products and suppliers and manage user accounts. Admin-only buttons and the Users page are hidden from Staff, and the server also refuses those actions if a Staff account tries them.</p>
+      </div>
+    </section>
+
+    <section id="login">
+      <div class="wrap prose">
+        <h2>Logging in and out</h2>
+        <ol class="steps">
+          <li>Open Stock-IQ in your browser (on the business computer this is usually <code>http://localhost:5173</code>).</li>
+          <li>Type your username and password, then click <strong>Login</strong>. The Dashboard opens.</li>
+          <li>To finish, click <strong>Logout</strong> at the top right. For safety, you are logged out automatically 2 hours after logging in.</li>
+        </ol>
+        <div class="note">If you see "Invalid username or password," check Caps Lock and try again. If you forgot your password, ask an Admin to set a new one for you on the Users page.</div>
+        <p>If an Admin deactivates your account while you are logged in, you are sent back to the Login page the next time you click anything, with the message "This account has been deactivated. Please contact an Admin."</p>
+      </div>
+    </section>
+
+    <section id="dashboard" class="white">
+      <div class="wrap">
+        <div class="prose">
+          <h2>Dashboard</h2>
+          <p>The Dashboard is the first screen after login. It shows three totals and a table of items that need reordering:</p>
+          <ul>
+            <li><strong>Total Products</strong>: how many different products are in the system.</li>
+            <li><strong>Total Inventory Value</strong>: quantity times price, added up for every product.</li>
+            <li><strong>Low-Stock Items</strong>: how many products are at or below their reorder threshold.</li>
+          </ul>
+        </div>
+        <figure><img src="images/dashboard.jpg" alt="Dashboard with totals and a low-stock table" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="wrap">
+        <div class="prose">
+          <h2>Products</h2>
+          <h3>Find a product</h3>
+          <ol class="steps">
+            <li>Click <strong>Products</strong> in the top bar.</li>
+            <li>Type part of a product name or SKU in <strong>Search</strong>. The table updates as you type.</li>
+            <li>Use the <strong>Category</strong> or <strong>Supplier</strong> dropdowns to show only one group. Choose "All categories" or "All suppliers" to clear a filter.</li>
+          </ol>
+          <p>Products at or below their reorder threshold show an amber <strong>Low Stock</strong> tag next to the name.</p>
+
+          <h3>Add a product</h3>
+          <ol class="steps">
+            <li>Click <strong>+ Add Product</strong>.</li>
+            <li>Fill in Product Name, SKU, Quantity, and Price (required), and Category and Supplier if you have them.</li>
+            <li>Set the <strong>Reorder Threshold</strong>: the quantity at which this item should appear as low stock. The default is 5.</li>
+            <li>Click <strong>Save Product</strong>.</li>
+          </ol>
+          <p>Stock-IQ capitalizes product names and categories and changes SKUs to capital letters for you. Each SKU must be unique.</p>
+
+          <h3>Update a quantity or edit details</h3>
+          <ol class="steps">
+            <li>Click <strong>Edit</strong> on the product's row.</li>
+            <li>Change the Quantity after a sale or a delivery, or change any other field.</li>
+            <li>Click <strong>Save Product</strong>. If the new quantity is above the threshold, the Low Stock tag disappears.</li>
+          </ol>
+
+          <h3>Delete a product (Admin only)</h3>
+          <ol class="steps">
+            <li>Click <strong>Delete</strong> on the product's row.</li>
+            <li>Read the confirmation. Click <strong>Delete</strong> to remove it for good, or <strong>Cancel</strong> to keep it.</li>
+          </ol>
+        </div>
+        <figure><img src="images/products.jpg" alt="Products page with search, filters, and Low Stock tags" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section id="suppliers" class="white">
+      <div class="wrap">
+        <div class="two-col">
+          <div>
+            <h2>Suppliers</h2>
+            <p>Suppliers are managed inside the Add/Edit Product form, so you never have to leave the product you are working on.</p>
+            <h3>Add a supplier</h3>
+            <ol class="steps">
+              <li>In the product form, click <strong>+ Add new supplier</strong>.</li>
+              <li>Type the supplier name and, if you like, an email or phone number.</li>
+              <li>Click <strong>Add Supplier</strong>. It is selected for this product.</li>
+            </ol>
+            <h3>Edit a supplier</h3>
+            <ol class="steps">
+              <li>Choose the supplier in the dropdown and click <strong>Edit supplier</strong>.</li>
+              <li>Change the name or contact details and click <strong>Save Changes</strong>.</li>
+            </ol>
+            <h3>Delete a supplier (Admin only)</h3>
+            <ol class="steps">
+              <li>Choose the supplier, click <strong>Edit supplier</strong>, then the red <strong>Delete supplier</strong> link.</li>
+              <li>Click <strong>Delete</strong> to confirm, or <strong>Keep</strong> to cancel.</li>
+            </ol>
+            <div class="note">A supplier that is still used by products cannot be deleted. Change the supplier on those products first. The message tells you how many products use it.</div>
+          </div>
+          <figure><img src="images/product-form.jpg" alt="Product form with the Edit supplier box open" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="alerts">
+      <div class="wrap">
+        <div class="prose">
+          <h2>Low-Stock Alerts</h2>
+          <p>Click <strong>Alerts</strong> to see every product whose quantity is at or below its reorder threshold, with the current quantity and the threshold. Use it as your reorder list. After you restock and update the quantity, the item leaves the list on its own.</p>
+        </div>
+        <figure><img src="images/alerts.jpg" alt="Low-Stock Alerts page" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section id="users" class="white">
+      <div class="wrap">
+        <div class="prose">
+          <h2>Managing users (Admin only)</h2>
+          <h3>Add a user</h3>
+          <ol class="steps">
+            <li>Click <strong>Users</strong>, then <strong>Add Staff User</strong>.</li>
+            <li>Enter a username, a password, and the role (Staff or Admin).</li>
+            <li>Click <strong>Save</strong> and give the person their username and password.</li>
+          </ol>
+          <h3>Edit, deactivate, or delete</h3>
+          <ul>
+            <li><strong>Edit</strong>: change the username or role, or set a new password for someone who forgot theirs.</li>
+            <li><strong>Deactivate</strong>: turns the account off without deleting it, for example when an employee is on leave. They are signed out right away. Click <strong>Reactivate</strong> to turn it back on.</li>
+            <li><strong>Delete</strong>: removes the account permanently, after a confirmation.</li>
+          </ul>
+          <p>You cannot deactivate or delete your own account, so a business is never left without an Admin by accident. If the only Admin forgets their password, the person who runs the Stock-IQ computer can reset it with the setup tool described in the System Admin Guide.</p>
+        </div>
+        <figure><img src="images/users.jpg" alt="User Management page" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section id="messages">
+      <div class="wrap">
+        <h2>Messages you may see</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Message</th><th>What it means</th><th>What to do</th></tr></thead>
+            <tbody>
+              <tr><td>Invalid username or password.</td><td>The login details do not match an account.</td><td>Check spelling and Caps Lock; ask an Admin for a new password.</td></tr>
+              <tr><td>This account has been deactivated. Please contact an Admin.</td><td>An Admin turned your account off.</td><td>Ask an Admin to reactivate it.</td></tr>
+              <tr><td>Invalid or expired token.</td><td>Your 2-hour session ended.</td><td>Log in again.</td></tr>
+              <tr><td>Product name is required.</td><td>A required field was left empty or only had spaces.</td><td>Fill in the field and save again.</td></tr>
+              <tr><td>Quantity must be a whole number. / cannot be negative.</td><td>The quantity was text, a decimal, or below zero.</td><td>Enter a whole number of 0 or more.</td></tr>
+              <tr><td>A product with SKU "..." already exists.</td><td>Each SKU must be unique.</td><td>Use a different SKU, or edit the existing product.</td></tr>
+              <tr><td>"..." is used by N products.</td><td>The supplier you tried to delete is still in use.</td><td>Change the supplier on those products first.</td></tr>
+              <tr><td>Admin access required.</td><td>A Staff account tried an Admin-only action.</td><td>Ask an Admin to do it.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>Stock-IQ User Guide, by Seline Bowens. <a href="index.html">Back to the project page</a>.</p></div>
+  </footer>
+</body>
+</html>

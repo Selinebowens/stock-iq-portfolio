@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System Admin Guide | Stock-IQ</title>
+  <meta name="description" content="How to install, configure, run, back up, and recover access to Stock-IQ.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Stock-IQ</a>
+      <nav aria-label="Main">
+        <a href="index.html">Project</a>
+        <a href="user-guide.html">User Guide</a>
+        <a href="admin-guide.html" aria-current="page">Admin Guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <div class="prose">
+          <h1 style="font-size:clamp(2.6rem,6vw,4rem)">System Admin Guide</h1>
+          <p class="lede" style="max-width:42ch">How to install, configure, run, and look after Stock-IQ on the computer that hosts it.</p>
+          <ul class="toc">
+            <li><a href="#requirements">Requirements</a></li>
+            <li><a href="#install">Install</a></li>
+            <li><a href="#config">Configuration</a></li>
+            <li><a href="#first-admin">First Admin</a></li>
+            <li><a href="#run">Start and stop</a></li>
+            <li><a href="#recovery">Password recovery</a></li>
+            <li><a href="#backup">Backup and restore</a></li>
+            <li><a href="#update">Updating</a></li>
+            <li><a href="#troubleshooting">Troubleshooting</a></li>
+            <li><a href="#security">Security</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <section id="requirements" class="white">
+      <div class="wrap">
+        <h2>System requirements</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Item</th><th>Requirement</th></tr></thead>
+            <tbody>
+              <tr><td>Operating system</td><td>Windows 10 or 11, macOS, or Linux</td></tr>
+              <tr><td>Node.js</td><td>Version 18 or newer (includes npm)</td></tr>
+              <tr><td>Database</td><td>MySQL 8 (MySQL Workbench is helpful but optional)</td></tr>
+              <tr><td>Browser</td><td>A current version of Chrome, Edge, Firefox, or Safari</td></tr>
+              <tr><td>Ports</td><td>5000 for the API and 5173 for the web app must be free</td></tr>
+              <tr><td>Git</td><td>To download the code (or download it as a ZIP from GitHub)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="prose" style="margin-top:20px">Stock-IQ currently runs on one computer (localhost). Cloud deployment is planned for a future version.</p>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap prose">
+        <h2>Install</h2>
+        <h3>1. Download the code</h3>
+<pre><code>git clone https://github.com/Selinebowens/stock-iq.git
+cd stock-iq</code></pre>
+        <h3>2. Create the database</h3>
+        <ol class="steps">
+          <li>Open MySQL Workbench (or the MySQL command line) and connect as a user that can create databases.</li>
+          <li>Open and run <code>database/schema.sql</code>. It creates the <code>stock_iq</code> database and the users, suppliers, and products tables.</li>
+          <li>Optional: run <code>database/seed.sql</code> for sample suppliers and products to try the app with.</li>
+        </ol>
+        <div class="note">Only if you are upgrading a database created before November 2026: run <code>database/migrations/002_add_user_is_active.sql</code> once. New installations do not need it, because <code>schema.sql</code> already includes the column.</div>
+        <h3>3. Install the packages</h3>
+<pre><code>cd backend
+npm install
+cd ../frontend
+npm install</code></pre>
+      </div>
+    </section>
+
+    <section id="config" class="white">
+      <div class="wrap">
+        <div class="prose">
+          <h2>Configuration</h2>
+          <p>In the <code>backend</code> folder, copy <code>.env.example</code> to a new file named <code>.env</code> and fill in the values. This file holds the database password and the secret used to sign login tokens, so it is never uploaded to GitHub.</p>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Setting</th><th>Example</th><th>What it is</th></tr></thead>
+            <tbody>
+              <tr><td><code>DB_HOST</code></td><td>localhost</td><td>Where MySQL is running</td></tr>
+              <tr><td><code>DB_USER</code></td><td>root</td><td>MySQL username</td></tr>
+              <tr><td><code>DB_PASSWORD</code></td><td>(your MySQL password)</td><td>MySQL password</td></tr>
+              <tr><td><code>DB_NAME</code></td><td>stock_iq</td><td>Database created by schema.sql</td></tr>
+              <tr><td><code>DB_PORT</code></td><td>3306</td><td>MySQL port</td></tr>
+              <tr><td><code>JWT_SECRET</code></td><td>(a long random string)</td><td>Signs login tokens; changing it logs everyone out</td></tr>
+              <tr><td><code>JWT_EXPIRES_IN</code></td><td>2h</td><td>How long a login lasts</td></tr>
+              <tr><td><code>PORT</code></td><td>5000</td><td>Port for the API</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="first-admin">
+      <div class="wrap prose">
+        <h2>Create the first Admin account</h2>
+        <p>A new database has no accounts, so the first Admin is created with the setup tool. It runs only on this computer, which keeps it out of reach of anyone on the internet.</p>
+        <ol class="steps">
+          <li>Open a terminal in the <code>backend</code> folder.</li>
+          <li>Run <code>node setupAdmin.js</code>.</li>
+          <li>At <strong>Username</strong>, type a new username (for example, <code>owner</code>) and press Enter.</li>
+          <li>Type a password of at least 8 characters, press Enter, then type it again. Nothing appears on screen while you type; this is normal.</li>
+          <li>You should see: <em>New Admin account "owner" created. You can now log in to Stock-IQ.</em></li>
+        </ol>
+        <p>After logging in, this Admin can create every other account from the Users page.</p>
+        <div class="note">The accounts in <code>seed.sql</code> (admin1 and staff1) have placeholder passwords that cannot be used to log in. To use them, run the setup tool with that username to give it a real password.</div>
+      </div>
+    </section>
+
+    <section id="run" class="white">
+      <div class="wrap prose">
+        <h2>Start and stop the app</h2>
+        <p>Stock-IQ needs two terminals, one for the API and one for the web app. Make sure MySQL is running first.</p>
+<pre><code><span class="c"># Terminal 1: the API</span>
+cd backend
+npm run dev        <span class="c"># or: npm start</span>
+
+<span class="c"># Terminal 2: the web app</span>
+cd frontend
+npm run dev</code></pre>
+        <p>Open <code>http://localhost:5173</code> in a browser. To stop either one, click in its terminal and press <strong>Ctrl + C</strong>.</p>
+        <p>The API prints each error to its terminal, which is the first place to look when something goes wrong.</p>
+      </div>
+    </section>
+
+    <section id="recovery">
+      <div class="wrap prose">
+        <h2>Password recovery</h2>
+        <h3>A Staff member or one of several Admins forgot their password</h3>
+        <p>Any Admin can set a new password from the Users page: click <strong>Edit</strong> on that account, type a new password, and save.</p>
+        <h3>The only Admin forgot their password</h3>
+        <ol class="steps">
+          <li>On the Stock-IQ computer, open a terminal in the <code>backend</code> folder.</li>
+          <li>Run <code>node setupAdmin.js</code> and enter the <strong>existing</strong> username.</li>
+          <li>Type the new password twice.</li>
+          <li>You should see: <em>Password updated for "owner" (Admin). The account is active. You can now log in.</em></li>
+        </ol>
+        <p>The tool also reactivates the account if it had been deactivated. If the two passwords do not match, or the password is shorter than 8 characters, nothing is changed.</p>
+      </div>
+    </section>
+
+    <section id="backup" class="white">
+      <div class="wrap prose">
+        <h2>Backup and restore</h2>
+        <p>All inventory and account data lives in the <code>stock_iq</code> MySQL database. Back it up regularly, for example once a week and before any update.</p>
+<pre><code><span class="c"># Back up (you will be asked for the MySQL password)</span>
+mysqldump -u root -p stock_iq &gt; stock_iq_backup.sql
+
+<span class="c"># Restore into an empty stock_iq database</span>
+mysql -u root -p stock_iq &lt; stock_iq_backup.sql</code></pre>
+        <p>In MySQL Workbench you can do the same with <strong>Server &gt; Data Export</strong> and <strong>Data Import/Restore</strong>. Keep backup files somewhere safe, because they contain password hashes.</p>
+      </div>
+    </section>
+
+    <section id="update">
+      <div class="wrap prose">
+        <h2>Updating to a new version</h2>
+        <ol class="steps">
+          <li>Back up the database.</li>
+          <li>Stop both terminals with Ctrl + C.</li>
+          <li>Run <code>git pull</code> in the <code>stock-iq</code> folder.</li>
+          <li>Run <code>npm install</code> in both <code>backend</code> and <code>frontend</code>.</li>
+          <li>Run any new files in <code>database/migrations</code>, if the release notes mention one.</li>
+          <li>Start the app again.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="troubleshooting" class="white">
+      <div class="wrap">
+        <h2>Troubleshooting</h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Problem</th><th>Likely cause</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td>Login page shows "Network Error"</td><td>The API is not running</td><td>Start it with <code>npm run dev</code> in <code>backend</code></td></tr>
+              <tr><td>API error: <code>ER_ACCESS_DENIED_ERROR</code></td><td>Wrong MySQL username or password in <code>.env</code></td><td>Fix <code>DB_USER</code> or <code>DB_PASSWORD</code>, then restart the API</td></tr>
+              <tr><td>API error: <code>ECONNREFUSED ...3306</code></td><td>MySQL is not running</td><td>Start the MySQL service</td></tr>
+              <tr><td>API error: <code>ER_BAD_DB_ERROR</code></td><td>The database was not created</td><td>Run <code>database/schema.sql</code></td></tr>
+              <tr><td>"Port 5000 is already in use"</td><td>Another program, or a second copy of the API, is using the port</td><td>Close the other terminal, or change <code>PORT</code> in <code>.env</code></td></tr>
+              <tr><td><code>Cannot find module</code> when running setupAdmin.js</td><td>The terminal is not in the backend folder</td><td>Run <code>cd backend</code> first, then <code>node setupAdmin.js</code></td></tr>
+              <tr><td>Everyone is logged out at once</td><td><code>JWT_SECRET</code> was changed</td><td>Normal; everyone logs in again</td></tr>
+              <tr><td>A user cannot log in, password is right</td><td>The account is deactivated</td><td>An Admin clicks <strong>Reactivate</strong> on the Users page</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="security">
+      <div class="wrap prose">
+        <h2>Security checklist</h2>
+        <ul>
+          <li>Never upload <code>.env</code>. It is already listed in <code>.gitignore</code>.</li>
+          <li>Use a long, random <code>JWT_SECRET</code> and a strong MySQL password.</li>
+          <li>Give each person their own account; deactivate accounts for people who leave.</li>
+          <li>Keep at least two Admin accounts so the business is never locked out.</li>
+          <li>Passwords are stored as bcrypt hashes; nobody, including Admins, can see them.</li>
+          <li>Before putting Stock-IQ on the internet, add HTTPS and an email-based password reset (planned for a future version).</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>Stock-IQ System Admin Guide, by Seline Bowens. <a href="index.html">Back to the project page</a>.</p></div>
+  </footer>
+</body>
+</html>
